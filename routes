@@ -1,6 +1,6 @@
+import math
 from flask import Flask, render_template, request, redirect, url_for, flash
 from models import db, Drug, Criteria, Score
-import math
 
 def init_routes(app):
 
