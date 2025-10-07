@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <title>Hasil WP Obat</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    table { border-collapse: collapse; width: 50%; }
+    th, td { border: 1px solid #333; padding: 5px 10px; text-align: center; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+  <h1>Hasil WP - Ranking Obat Hipertensi</h1>
+  <table>
+    <tr>
+      <th>Rank</th>
+      <th>Nama Obat</th>
+      <th>S</th>
+      <th>V</th>
+    </tr>
+    {% for idx, r in enumerate(results, start=1) %}
+    <tr>
+      <td>{{ idx }}</td>
+      <td>{{ r.drug.name }}</td>
+      <td>{{ "%.4f"|format(r.S) }}</td>
+      <td>{{ "%.4f"|format(r.V) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <a href="{{ url_for('index') }}">Kembali ke Home</a>
+</body>
+</html>

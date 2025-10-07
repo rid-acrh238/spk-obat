@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+  <title>SPK Obat Hipertensi</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    table { border-collapse: collapse; margin-bottom: 20px; }
+    th, td { border: 1px solid #333; padding: 5px 10px; }
+    input[type=text], input[type=number] { width: 100%; }
+    .form-section { margin-bottom: 30px; }
+  </style>
+</head>
+<body>
+  <h1>SPK Pemilihan Obat Hipertensi (Weighted Product)</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul style="color:red;">
+        {% for msg in messages %}
+          <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <div class="form-section">
+    <h2>Tambah Obat</h2>
+    <form method="POST" action="{{ url_for('add_drug') }}">
+      <input type="text" name="name" placeholder="Nama obat">
+      <button type="submit">Tambah</button>
+    </form>
+    <ul>
+      {% for d in drugs %}
+        <li>{{ d.name }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="form-section">
+    <h2>Tambah Kriteria</h2>
+    <form method="POST" action="{{ url_for('add_criteria') }}">
+      <input type="text" name="name" placeholder="Nama kriteria">
+      <input type="number" step="0.01" name="weight" placeholder="Bobot">
+      <label><input type="checkbox" name="is_benefit"> Benefit?</label>
+      <button type="submit">Tambah</button>
+    </form>
+    <ul>
+      {% for c in criteria %}
+        <li>{{ c.name }} (Bobot: {{ c.weight }}, {{ "Benefit" if c.is_benefit else "Cost" }})</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="form-section">
+    <h2>Tambah Nilai Obat & Kriteria</h2>
+    <form method="POST" action="{{ url_for('add_score') }}">
+      <label>Obat:
+        <select name="drug_id">
+          {% for d in drugs %}
+            <option value="{{ d.id }}">{{ d.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Kriteria:
+        <select name="criteria_id">
+          {% for c in criteria %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Nilai:
+        <input type="number" step="0.01" name="value">
+      </label>
+      <button type="submit">Tambah/Update</button>
+    </form>
+  </div>
+
+  <a href="{{ url_for('compute') }}">Hitung WP & Lihat Ranking</a>
+</body>
+</html>
